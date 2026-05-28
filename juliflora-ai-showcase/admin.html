@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Juliflora Admin Login Count</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&family=Montserrat:wght@800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="admin-body">
+    <main class="admin-card">
+      <p class="eyebrow">Private Admin</p>
+      <h1>Website Login Count</h1>
+      <p>This page is separate from the website and is meant only for you.</p>
+      <div class="admin-count" id="adminCount">0</div>
+      <p class="admin-note">
+        Static-site note: this count is stored in this browser's local storage. A deployed
+        site needs a backend/database to count logins across all visitors' devices.
+      </p>
+      <div class="preview-actions">
+        <button class="primary-btn" id="refreshCount">Refresh Count</button>
+        <button class="secondary-btn" id="resetCount">Reset Count</button>
+        <a class="secondary-btn" href="index.html">Open Website</a>
+      </div>
+    </main>
+    <script>
+      const key = "julifloraLoginCount";
+      const adminCount = document.querySelector("#adminCount");
+      const render = () => {
+        adminCount.textContent = Number(localStorage.getItem(key)) || 0;
+      };
+      document.querySelector("#refreshCount").addEventListener("click", render);
+      document.querySelector("#resetCount").addEventListener("click", () => {
+        localStorage.setItem(key, "0");
+        render();
+      });
+      render();
+    </script>
+  </body>
+</html>

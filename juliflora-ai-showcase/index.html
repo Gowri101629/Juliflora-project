@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Juliflora Detection Platform</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Montserrat:wght@700;800;900&family=Poppins:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="preview-gate" id="previewGate">
+      <div class="scan-line"></div>
+      <section class="preview-card">
+        <p class="eyebrow">QR Smart Flow</p>
+        <h1>AI Juliflora Detection Platform</h1>
+        <p>
+          A quick project preview for AI-based invasive plant monitoring using drone
+          imagery, YOLOv8, FastAPI, and an interactive dashboard.
+        </p>
+        <div class="preview-stats">
+          <span>Drone Imaging</span>
+          <span>YOLOv8</span>
+          <span>FastAPI</span>
+          <span>GIS View</span>
+        </div>
+        <div class="preview-actions">
+          <button class="primary-btn" id="openLogin">Login</button>
+        </div>
+      </section>
+    </div>
+
+    <dialog class="login-dialog" id="loginDialog">
+      <form method="dialog" class="login-panel" id="loginForm">
+        <button class="close-btn" value="cancel" aria-label="Close login">x</button>
+        <p class="eyebrow">Secure Access</p>
+        <h2>Welcome to AI Juliflora Detection Platform</h2>
+        <p>Login with your email or mobile number to enter the project website.</p>
+        <label for="identity">Email / Mobile Number</label>
+        <input id="identity" type="text" placeholder="gowri@example.com or 9876543210" />
+        <p class="form-error" id="loginError"></p>
+        <button class="primary-btn" value="default">Enter Website</button>
+      </form>
+    </dialog>
+
+    <main class="site hidden" id="site">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="AI Juliflora Detection home">
+          <span>JA</span>
+          <strong>Juliflora AI</strong>
+        </a>
+        <nav aria-label="Website pages">
+          <button class="nav-page active" data-page="0">Home</button>
+          <button class="nav-page" data-page="1">Problem</button>
+          <button class="nav-page" data-page="2">Compare</button>
+          <button class="nav-page" data-page="3">System</button>
+          <button class="nav-page" data-page="4">Dashboard</button>
+          <button class="nav-page" data-page="5">Tech</button>
+          <button class="nav-page" data-page="6">Future</button>
+        </nav>
+      </header>
+
+      <section class="page active" data-page-panel="0">
+        <div class="hero-section">
+          <div class="hero-copy reveal">
+            <p class="eyebrow">Animated Landing Page</p>
+            <h1>Drone intelligence for Juliflora monitoring.</h1>
+            <p>
+              This project presents an AI-powered web system for identifying Prosopis
+              juliflora from drone images. The goal is to support faster environmental
+              monitoring, reduce manual survey effort, and make invasive plant spread
+              easier to understand through visual dashboards.
+            </p>
+            <div class="hero-actions">
+              <button class="primary-btn" data-next-page>Start Exploring</button>
+              <button class="secondary-btn" data-jump-page="3">View Architecture</button>
+            </div>
+          </div>
+          <div class="hero-visual reveal">
+            <img src="assets/juliflora-field.jpg" alt="Aerial Juliflora field" />
+            <div class="hud-card hud-one">
+              <span>Project Focus</span>
+              <strong>Juliflora</strong>
+            </div>
+            <div class="hud-card hud-two">
+              <span>Monitoring Mode</span>
+              <strong>Drone</strong>
+            </div>
+            <div class="radar-ring"></div>
+          </div>
+        </div>
+        <div class="story-card reveal">
+          <p class="eyebrow">Why We Built This Project</p>
+          <p>
+            We observed the environmental damage caused by invasive Juliflora species
+            and aimed to automate large-scale monitoring using AI and Drone Technology.
+          </p>
+        </div>
+      </section>
+
+      <section class="page" data-page-panel="1">
+        <div class="section-title reveal">
+          <p class="eyebrow">Problem Statement + Environmental Impact</p>
+          <h2>Why Juliflora is dangerous.</h2>
+          <p>
+            Prosopis juliflora is highly adaptive and can form dense stands that are
+            difficult to monitor manually. Research describes it as a problematic invasive
+            tree in tropical and subtropical regions because it tolerates harsh temperature,
+            water, soil, and humidity conditions.
+          </p>
+        </div>
+        <div class="card-grid three">
+          <article class="glass-card reveal">
+            <span class="card-icon">01</span>
+            <h3>Biodiversity Loss</h3>
+            <p>
+              Dense Juliflora invasion can competitively eliminate native plant taxa,
+              reducing biodiversity and changing natural vegetation structure.
+            </p>
+          </article>
+          <article class="glass-card reveal">
+            <span class="card-icon">02</span>
+            <h3>Groundwater Stress</h3>
+            <p>
+              Prosopis has deep root systems and studies report concern about its effect
+              on water budgets and groundwater levels in dry landscapes.
+            </p>
+          </article>
+          <article class="glass-card reveal">
+            <span class="card-icon">03</span>
+            <h3>Agriculture Pressure</h3>
+            <p>
+              Its spread can affect agricultural lands, rangelands, animal feed
+              availability, and rural livelihoods.
+            </p>
+          </article>
+          <article class="glass-card reveal">
+            <span class="card-icon">04</span>
+            <h3>Native Vegetation Suppression</h3>
+            <p>
+              Invasion can displace native vegetation and reduce sunlight, space, and
+              water availability for local species.
+            </p>
+          </article>
+          <article class="glass-card reveal">
+            <span class="card-icon">05</span>
+            <h3>Health Concerns</h3>
+            <p>
+              Published reviews discuss allergenic pollen and other human/livestock health
+              concerns associated with invasive Prosopis species.
+            </p>
+          </article>
+          <article class="glass-card reveal">
+            <span class="card-icon">06</span>
+            <h3>Management Challenge</h3>
+            <p>
+              Manual field inspection is slow, expensive, and not practical across large
+              forest, rural, or semi-arid regions.
+            </p>
+          </article>
+        </div>
+        <div class="sources-card reveal">
+          <h3>Sources Used</h3>
+          <p>ScienceDirect, Nature Scientific Reports, PMC review articles, PLOS One, FAO, and IntechOpen references on Prosopis juliflora invasion and impacts.</p>
+        </div>
+      </section>
+
+      <section class="page" data-page-panel="2">
+        <div class="section-title reveal">
+          <p class="eyebrow">Traditional vs AI Comparison</p>
+          <h2>Why automation improves monitoring.</h2>
+        </div>
+        <div class="comparison-table reveal">
+          <div class="table-head">Traditional Method</div>
+          <div class="table-head ai">AI + Drone Method</div>
+          <div>Manual field surveys over large land areas</div>
+          <div>Drone images cover wide regions quickly</div>
+          <div>Expert visual interpretation required</div>
+          <div>YOLOv8 identifies Juliflora patterns automatically</div>
+          <div>Slow counting and high human error risk</div>
+          <div>Bounding boxes support visual verification and counting</div>
+          <div>Hard to repeat frequently</div>
+          <div>Web dashboard makes repeated monitoring easier</div>
+          <div>Limited record keeping</div>
+          <div>Future database and GIS integration can track trends</div>
+        </div>
+        <div class="impact-strip">
+          <article class="impact-tile reveal"><strong>Speed</strong><span>Faster image-based review</span></article>
+          <article class="impact-tile reveal"><strong>Scale</strong><span>Large area monitoring</span></article>
+          <article class="impact-tile reveal"><strong>Clarity</strong><span>Annotated visual outputs</span></article>
+          <article class="impact-tile reveal"><strong>Planning</strong><span>Better removal priority</span></article>
+        </div>
+      </section>
+
+      <section class="page" data-page-panel="3">
+        <div class="section-title reveal">
+          <p class="eyebrow">3D / Animated System Architecture</p>
+          <h2>System Design.</h2>
+          <p>
+            The system is designed as an end-to-end pipeline. Drone videos and images are
+            converted into useful image data, prepared as a custom dataset, processed by
+            YOLOv8, served through FastAPI, and finally shown in a web frontend.
+          </p>
+        </div>
+        <div class="workflow reveal" id="workflowDiagram">
+          <button data-info="Drone Imaging: The drone captures high-resolution aerial photos and videos of Juliflora-affected fields. Aerial capture helps cover large regions quickly, gives a top-view of dense vegetation, and provides frames that can be used for dataset preparation and monitoring.">Drone</button>
+          <span></span>
+          <button data-info="Dataset Preparation: Drone videos are converted into image frames. Useful frames are filtered, organized, and annotated with bounding boxes around Juliflora trees so the model can learn the plant's visual pattern from aerial views.">Dataset</button>
+          <span></span>
+          <button data-info="YOLOv8 Model: YOLOv8 is used as the object detection model because it is fast, accurate, and suitable for real-time or near real-time inference. It predicts bounding boxes, class labels, confidence scores, and supports automatic tree counting.">YOLOv8</button>
+          <span></span>
+          <button data-info="FastAPI Backend: FastAPI receives uploaded images from the frontend, loads the trained YOLOv8 model, performs inference, filters valid detections, calculates the tree count, and returns structured output for the website.">FastAPI</button>
+          <span></span>
+          <button data-info="Frontend Dashboard: HTML, CSS, and JavaScript create the user interface. The frontend presents project details, annotated output, model statistics, map-style monitoring, and future scope in a user-friendly format.">Frontend</button>
+        </div>
+        <p class="workflow-info reveal" id="workflowInfo">
+          Select a stage to see detailed architecture information.
+        </p>
+        <div class="system-detail-grid">
+          <article class="glass-card reveal">
+            <span class="card-icon">DR</span>
+            <h3>Drone Used</h3>
+            <p>
+              The project uses drone-based aerial imaging to capture wide field views of
+              Juliflora growth. Drone footage is useful because it gives high coverage,
+              reduces the need for walking surveys, and produces image frames suitable
+              for computer vision.
+            </p>
+          </article>
+          <article class="glass-card reveal">
+            <span class="card-icon">DS</span>
+            <h3>Dataset Used</h3>
+            <p>
+              The dataset is prepared from drone images and extracted video frames.
+              Frames are selected, cleaned, and annotated with Juliflora bounding boxes
+              so YOLOv8 can learn the appearance of the invasive plant from aerial
+              perspectives.
+            </p>
+          </article>
+          <article class="glass-card reveal">
+            <span class="card-icon">Y8</span>
+            <h3>YOLOv8</h3>
+            <p>
+              YOLOv8 detects Juliflora as an object in the image. It predicts bounding
+              boxes, confidence scores, and class output. The number of valid boxes is
+              used to estimate the detected tree count.
+            </p>
+          </article>
+          <article class="glass-card reveal">
+            <span class="card-icon">API</span>
+            <h3>FastAPI</h3>
+            <p>
+              FastAPI acts as the backend bridge between the model and website. It can
+              receive image uploads, run model inference, process results, and return
+              JSON data such as count, confidence, labels, and annotated output path.
+            </p>
+          </article>
+          <article class="glass-card reveal">
+            <span class="card-icon">UI</span>
+            <h3>Frontend</h3>
+            <p>
+              The frontend is built with HTML, CSS, and JavaScript. It is designed for
+              non-technical users, making the project easy to present through pages,
+              dashboards, workflow cards, map views, and result summaries.
+            </p>
+          </article>
+        </div>
+        <div class="process-notes reveal">
+          <h3>Implementation Summary</h3>
+          <p>
+            Drone imagery provides wide-area visual coverage. Preprocessing resizes and
+            normalizes images for model input. YOLOv8 performs object detection, while
+            FastAPI connects the model to the web application. The frontend presents
+            information clearly for non-technical users such as forest staff, researchers,
+            and environmental planners.
+          </p>
+        </div>
+      </section>
+
+      <section class="page" data-page-panel="4">
+        <div class="section-title reveal">
+          <p class="eyebrow">Statistics Dashboard + GIS View</p>
+          <h2>Monitoring intelligence without a live detection tool.</h2>
+        </div>
+        <div class="dashboard-grid">
+          <article class="stat-card reveal"><span>Example Tree Count</span><strong data-count="8">0</strong><p>From project output screenshot</p></article>
+          <article class="stat-card reveal"><span>Average Confidence</span><strong data-count="70">0</strong><p>Example confidence percentage</p></article>
+          <article class="stat-card reveal"><span>Model Class</span><strong>1</strong><p>Juliflora tree</p></article>
+          <article class="stat-card reveal"><span>System Goal</span><strong>AI</strong><p>Automated monitoring</p></article>
+        </div>
+        <div class="calculator reveal">
+          <div>
+            <h3>Juliflora Impact Estimator</h3>
+            <p>Estimate affected area and priority from a known tree count.</p>
+          </div>
+          <label>
+            Detected Trees
+            <input id="treeInput" type="number" min="1" value="25" />
+          </label>
+          <button class="primary-btn" id="calculateImpact">Calculate</button>
+          <div class="calc-output" id="calcOutput">
+            Area Affected: 0 sq.m | Water Impact: 0 L/day | Priority: -
+          </div>
+        </div>
+        <div class="map-panel reveal">
+          <div class="map-grid"></div>
+          <button class="hotspot hot-one" data-zone="Bangalore Forest Zone A: High Juliflora density">A</button>
+          <button class="hotspot hot-two" data-zone="Survey Road Edge: Medium spread near access path">B</button>
+          <button class="hotspot hot-three" data-zone="Industrial Boundary: High removal priority">C</button>
+          <p id="mapInfo">Click a hotspot to inspect the detection zone.</p>
+        </div>
+      </section>
+
+      <section class="page" data-page-panel="5">
+        <div class="section-title reveal">
+          <p class="eyebrow">Meet the Technology + Results</p>
+          <h2>Tools used to build the project.</h2>
+        </div>
+        <div class="tech-grid">
+          <article class="tech-card reveal"><span>🐍</span><h3>Python</h3><p>Connects AI inference, preprocessing, and backend logic.</p></article>
+          <article class="tech-card reveal"><span>👁</span><h3>YOLOv8</h3><p>Object detection model used for Juliflora localization.</p></article>
+          <article class="tech-card reveal"><span>⚡</span><h3>FastAPI</h3><p>Receives image requests and returns structured results.</p></article>
+          <article class="tech-card reveal"><span>🎥</span><h3>Drone Imaging</h3><p>Captures wide-area aerial views for monitoring.</p></article>
+          <article class="tech-card reveal"><span>🎨</span><h3>HTML CSS JS</h3><p>Builds the interactive dashboard and project showcase.</p></article>
+          <article class="tech-card reveal"><span>🧠</span><h3>Deep Learning</h3><p>Learns visual patterns from a custom Juliflora dataset.</p></article>
+        </div>
+        <div class="results-layout">
+          <figure class="media-card reveal">
+            <img src="assets/testing-result.png" alt="Juliflora output screenshot" />
+            <figcaption>Project output screenshot: detected trees and confidence display</figcaption>
+          </figure>
+          <article class="glass-card reveal">
+            <h3>Result Summary</h3>
+            <p>Model Type: YOLOv8 object detection</p>
+            <p>Output Class: Juliflora Tree</p>
+            <p>Output Data: Bounding boxes, confidence scores, and total count</p>
+            <p>Testing Focus: upload flow, model inference, frontend result display, and CPU-based performance</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="page" data-page-panel="6">
+        <div class="section-title reveal">
+          <p class="eyebrow">Future Scope + GitHub</p>
+          <h2>How the project can grow.</h2>
+        </div>
+        <div class="future-timeline">
+          <article class="future-item reveal"><span>2026</span><h3>Multi-Species Detection</h3><p>Detect invasive and native plants together.</p></article>
+          <article class="future-item reveal"><span>2027</span><h3>Live Drone Integration</h3><p>Connect with drone feeds for field monitoring.</p></article>
+          <article class="future-item reveal"><span>2028</span><h3>Mobile App</h3><p>Allow field teams to capture and review images on phones.</p></article>
+          <article class="future-item reveal"><span>2029</span><h3>GIS Cloud Dashboard</h3><p>Store coordinates, history, and vegetation trends.</p></article>
+          <article class="future-item reveal"><span>2030</span><h3>Height and Canopy Analysis</h3><p>Estimate tree height, canopy width, biomass, and affected area using geospatial data.</p></article>
+          <article class="future-item reveal"><span>2031</span><h3>Detection History Database</h3><p>Save detection count, confidence, location, and date for long-term spread analysis.</p></article>
+        </div>
+        <div class="contact-card reveal">
+          <p class="eyebrow">Contact / GitHub</p>
+          <h2>Explore the project repository.</h2>
+          <a class="primary-btn" href="https://github.com/Shivani-gupta76/juliflora-tree-detection" target="_blank" rel="noreferrer">Open GitHub</a>
+        </div>
+      </section>
+
+      <footer class="pager" aria-label="Pagination">
+        <button class="secondary-btn" id="prevPage">Previous</button>
+        <div class="page-dots" id="pageDots"></div>
+        <button class="primary-btn" id="nextPage">Next</button>
+      </footer>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
